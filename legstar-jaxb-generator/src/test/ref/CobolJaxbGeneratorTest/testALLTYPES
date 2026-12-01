@@ -50,17 +50,17 @@ public class Alltypes {
     @CobolZonedDecimal(cobolName = "S-UZONED", totalDigits = 5, fractionDigits = 2)
     private BigDecimal s_Uzoned;
 
-    @CobolZonedDecimal(cobolName = "S-ZONED-SL", totalDigits = 3, signLeading = true)
-    private BigDecimal s_ZonedSl;
+    @CobolZonedInteger(cobolName = "S-ZONED-SL", totalDigits = 3, signLeading = true)
+    private Integer s_ZonedSl;
 
-    @CobolZonedDecimal(cobolName = "S-ZONED-ST", totalDigits = 2)
-    private BigDecimal s_ZonedSt;
+    @CobolZonedInteger(cobolName = "S-ZONED-ST", totalDigits = 2)
+    private Integer s_ZonedSt;
 
-    @CobolZonedDecimal(cobolName = "S-ZONED-SLS", totalDigits = 1, signLeading = true, signSeparate = true)
-    private BigDecimal s_ZonedSls;
+    @CobolZonedInteger(cobolName = "S-ZONED-SLS", totalDigits = 1, signLeading = true, signSeparate = true)
+    private Integer s_ZonedSls;
 
-    @CobolZonedDecimal(cobolName = "S-ZONED-STS", totalDigits = 2, signSeparate = true)
-    private BigDecimal s_ZonedSts;
+    @CobolZonedInteger(cobolName = "S-ZONED-STS", totalDigits = 2, signSeparate = true)
+    private Integer s_ZonedSts;
 
     @CobolZonedDecimal(cobolName = "S-UZONED-BWZ", totalDigits = 5, fractionDigits = 2, blankWhenZero = true)
     private BigDecimal s_UzonedBwz;
@@ -169,35 +169,35 @@ public class Alltypes {
         this.s_Uzoned = s_Uzoned;
     }
 
-    public BigDecimal getS_ZonedSl() {
+    public Integer getS_ZonedSl() {
         return s_ZonedSl;
     }
 
-    public void setS_ZonedSl(BigDecimal s_ZonedSl) {
+    public void setS_ZonedSl(Integer s_ZonedSl) {
         this.s_ZonedSl = s_ZonedSl;
     }
 
-    public BigDecimal getS_ZonedSt() {
+    public Integer getS_ZonedSt() {
         return s_ZonedSt;
     }
 
-    public void setS_ZonedSt(BigDecimal s_ZonedSt) {
+    public void setS_ZonedSt(Integer s_ZonedSt) {
         this.s_ZonedSt = s_ZonedSt;
     }
 
-    public BigDecimal getS_ZonedSls() {
+    public Integer getS_ZonedSls() {
         return s_ZonedSls;
     }
 
-    public void setS_ZonedSls(BigDecimal s_ZonedSls) {
+    public void setS_ZonedSls(Integer s_ZonedSls) {
         this.s_ZonedSls = s_ZonedSls;
     }
 
-    public BigDecimal getS_ZonedSts() {
+    public Integer getS_ZonedSts() {
         return s_ZonedSts;
     }
 
-    public void setS_ZonedSts(BigDecimal s_ZonedSts) {
+    public void setS_ZonedSts(Integer s_ZonedSts) {
         this.s_ZonedSts = s_ZonedSts;
     }
 

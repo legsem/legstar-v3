@@ -6,14 +6,23 @@
 @import org.legstar.cobol.generator.model.RenderingFloat
 @import org.legstar.cobol.generator.model.RenderingDouble
 @import org.legstar.cobol.generator.model.RenderingZonedDecimal
+@import org.legstar.cobol.generator.model.RenderingZonedInteger
+@import org.legstar.cobol.generator.model.RenderingZonedLong
+@import org.legstar.cobol.generator.model.RenderingZonedBigInteger
 @import org.legstar.cobol.generator.model.RenderingPackedDecimal
 @import org.legstar.cobol.generator.model.RenderingBinaryNumber
 @param RenderingModel model
 @param java.util.List<RenderingItem> fields
 <%-- Field declarations --%>
 @for(var field : fields)
-@if(field instanceof RenderingZonedDecimal renderingZoneDecimal)
-@template.bean_field_zoneddecimal_declare(model, renderingZoneDecimal)
+@if(field instanceof RenderingZonedDecimal renderingZonedDecimal)
+@template.bean_field_zoneddecimal_declare(model, renderingZonedDecimal)
+@elseif(field instanceof RenderingZonedInteger renderingZonedInteger)
+@template.bean_field_zonedinteger_declare(model, renderingZonedInteger)
+@elseif(field instanceof RenderingZonedLong renderingZonedLong)
+@template.bean_field_zonedlong_declare(model, renderingZonedLong)
+@elseif(field instanceof RenderingZonedBigInteger renderingZonedBigInteger)
+@template.bean_field_zonedbiginteger_declare(model, renderingZonedBigInteger)
 @elseif(field instanceof RenderingPackedDecimal renderingPackedDecimal)
 @template.bean_field_packeddecimal_declare(model, renderingPackedDecimal)
 @elseif(field instanceof RenderingBinaryNumber renderingBinaryNumber)
@@ -32,8 +41,14 @@
 @endfor
 <%-- Getters/Setters --%>
 @for(var field : fields)
-@if(field instanceof RenderingZonedDecimal renderingZoneDecimal)
-@template.bean_field_zoneddecimal_getsetters(model, renderingZoneDecimal)
+@if(field instanceof RenderingZonedDecimal renderingZonedDecimal)
+@template.bean_field_zoneddecimal_getsetters(model, renderingZonedDecimal)
+@elseif(field instanceof RenderingZonedInteger renderingZonedInteger)
+@template.bean_field_zonedinteger_getsetters(model, renderingZonedInteger)
+@elseif(field instanceof RenderingZonedLong renderingZonedLong)
+@template.bean_field_zonedlong_getsetters(model, renderingZonedLong)
+@elseif(field instanceof RenderingZonedBigInteger renderingZonedBigInteger)
+@template.bean_field_zonedbiginteger_getsetters(model, renderingZonedBigInteger)
 @elseif(field instanceof RenderingPackedDecimal renderingPackedDecimal)
 @template.bean_field_packeddecimal_getsetters(model, renderingPackedDecimal)
 @elseif(field instanceof RenderingBinaryNumber renderingBinaryNumber)

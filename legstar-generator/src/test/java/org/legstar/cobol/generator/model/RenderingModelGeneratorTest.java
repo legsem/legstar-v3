@@ -223,7 +223,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals("RenderingGroup[cobolName=GROUP, fields=["
-				+ "RenderingZonedDecimal[cobolName=COUNTER, totalDigits=4, fractionDigits=0, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=true, array=null, fieldName=counter], "
+				+ "RenderingZonedInteger[cobolName=COUNTER, totalDigits=4, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=true, array=null, fieldName=counter], "
 				+ "RenderingString[cobolName=ARRAY, charNum=3, array=RenderingArray[minOccurs=0, maxOccurs=5, dependingOn=COUNTER], fieldName=array]"
 				+ "], array=null, fieldName=group]", model.root_item().toString());
 	}
@@ -343,4 +343,45 @@ public class RenderingModelGeneratorTest {
 				model.root_item().toString());
 	}
 	
+	@Test
+	public void testZonedInteger() {
+		CobolDataEntry entry = new CobolDataEntry.Builder() //
+				.levelNumber(1) //
+				.cobolName("MYVAR") //
+				.picture("S9(9)") //
+				.build();
+		RenderingModelGenerator generator = new RenderingModelGenerator();
+		RenderingModel model = generator.generate("t", entry, "some.package");
+		assertEquals(
+				"RenderingZonedInteger[cobolName=MYVAR, totalDigits=9, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				model.root_item().toString());
+	}
+	
+	@Test
+	public void testZonedLong() {
+		CobolDataEntry entry = new CobolDataEntry.Builder() //
+				.levelNumber(1) //
+				.cobolName("MYVAR") //
+				.picture("S9(18)") //
+				.build();
+		RenderingModelGenerator generator = new RenderingModelGenerator();
+		RenderingModel model = generator.generate("t", entry, "some.package");
+		assertEquals(
+				"RenderingZonedLong[cobolName=MYVAR, totalDigits=18, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				model.root_item().toString());
+	}
+	
+	@Test
+	public void testZonedBigInteger() {
+		CobolDataEntry entry = new CobolDataEntry.Builder() //
+				.levelNumber(1) //
+				.cobolName("MYVAR") //
+				.picture("S9(31)") //
+				.build();
+		RenderingModelGenerator generator = new RenderingModelGenerator();
+		RenderingModel model = generator.generate("t", entry, "some.package");
+		assertEquals(
+				"RenderingZonedBigInteger[cobolName=MYVAR, totalDigits=31, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				model.root_item().toString());
+	}
 }

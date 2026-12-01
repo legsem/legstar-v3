@@ -4,7 +4,6 @@ import java.io.StringWriter;
 
 import org.junit.jupiter.api.Test;
 import org.legstar.cobol.base.test.CobolTestBase;
-import org.legstar.cobol.copybook.parser.CopybookParserConfig;
 
 public class CobolBeanGeneratorTest extends CobolTestBase {
 
