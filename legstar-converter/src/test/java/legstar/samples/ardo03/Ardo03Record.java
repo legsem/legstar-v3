@@ -8,17 +8,17 @@ import org.legstar.cobol.annotation.*;
 @CobolGroup(cobolName = "ARDO03-RECORD")
 public class Ardo03Record {
 
-    @CobolZonedDecimal(cobolName = "ODO-COUNTER", totalDigits = 5, odoObject = true)
-    private BigDecimal odoCounter;
+    @CobolZonedInteger(cobolName = "ODO-COUNTER", totalDigits = 5, odoObject = true)
+    private Integer odoCounter;
 
     @CobolArray(minOccurs=0, maxOccurs=5, dependingOn = "ODO-COUNTER")
     private OdoArray[] odoArray;
 
-    public BigDecimal getOdoCounter() {
+    public Integer getOdoCounter() {
         return odoCounter;
     }
 
-    public void setOdoCounter(BigDecimal odoCounter) {
+    public void setOdoCounter(Integer odoCounter) {
         this.odoCounter = odoCounter;
     }
 
@@ -33,17 +33,17 @@ public class Ardo03Record {
     @CobolGroup(cobolName = "ODO-ARRAY")
     public static class OdoArray {
     
-        @CobolZonedDecimal(cobolName = "ODO-SUB-COUNTER", totalDigits = 3, odoObject = true)
-        private BigDecimal odoSubCounter;
+        @CobolZonedInteger(cobolName = "ODO-SUB-COUNTER", totalDigits = 3, odoObject = true)
+        private Integer odoSubCounter;
     
         @CobolArray(minOccurs=0, maxOccurs=5, dependingOn = "ODO-SUB-COUNTER")
         private OdoSubArray[] odoSubArray;
     
-        public BigDecimal getOdoSubCounter() {
+        public Integer getOdoSubCounter() {
             return odoSubCounter;
         }
     
-        public void setOdoSubCounter(BigDecimal odoSubCounter) {
+        public void setOdoSubCounter(Integer odoSubCounter) {
             this.odoSubCounter = odoSubCounter;
         }
     

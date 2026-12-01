@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 public class CobolZonedDecimalConverterTest extends CobolConverterTestBase {
 
-	CobolZonedDecimalConverter converter = new CobolZonedDecimalConverter(0x60, 0x4E, 0x40, 0x0c, 0x0d, 0x0f);
+	CobolZonedNumberConverter converter = new CobolZonedNumberConverter(0x60, 0x4E, 0x40, 0x0c, 0x0d, 0x0f);
 
 	private final HexFormat hex = HexFormat.of().withUpperCase();
 

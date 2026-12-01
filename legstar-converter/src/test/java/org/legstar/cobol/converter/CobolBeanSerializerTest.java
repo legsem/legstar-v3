@@ -37,7 +37,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	public void testFlat01() {
 		Flat01Record bean = new Flat01Record();
 		bean.setComName("Antonio Bustello");
-		bean.setComNumber(new BigDecimal(8956));
+		bean.setComNumber(8956);
 		bean.setComAmount(new BigDecimal("235.56"));
 		assertEquals("f0f0f8f9f5f6c195a39695899640c2a4a2a385939396404040400023556f", serialize(bean));
 	}
@@ -52,7 +52,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	public void testFlat02() {
 		Flat02Record bean = new Flat02Record();
 		bean.setComName("Antonio Bustello");
-		bean.setComNumber(new BigDecimal(8956));
+		bean.setComNumber(8956);
 		bean.setComAmount(new BigDecimal("235.56"));
 		bean.setComArray(new Short[] { 5, 6, 7, 8, 9 });
 		assertEquals("f0f0f8f9f5f6c195a39695899640c2a4a2a385939396404040400023556f00050006000700080009",
@@ -70,7 +70,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	public void testStru01() {
 		Stru01Record bean = new Stru01Record();
 		bean.setComName("Antonio Bustello");
-		bean.setComNumber(new BigDecimal(8956));
+		bean.setComNumber(8956);
 		bean.setComAmount(new BigDecimal("235.56"));
 		Stru01Record.ComSubRecord subRecord = new Stru01Record.ComSubRecord();
 		subRecord.setComItem1((short) 279);
@@ -89,7 +89,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	public void testStru03() {
 		Stru03Record bean = new Stru03Record();
 		bean.setComName("Antonio Bustello");
-		bean.setComNumber(new BigDecimal(8956));
+		bean.setComNumber(8956);
 		bean.setComAmount(new BigDecimal("235.56"));
 		Stru03Record.ComArray subItem1 = new Stru03Record.ComArray();
 		subItem1.setComItem1((short) 279);
@@ -136,10 +136,10 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 		bean.setS_Double(562389E-78d);
 		bean.setS_Zoned(new BigDecimal("-256.56"));
 		bean.setS_Uzoned(new BigDecimal("256.56"));
-		bean.setS_ZonedSl(new BigDecimal("-256.56"));
-		bean.setS_ZonedSt(new BigDecimal("-256.56"));
-		bean.setS_ZonedSls(new BigDecimal("-256.56"));
-		bean.setS_ZonedSts(new BigDecimal("-256.56"));
+		bean.setS_ZonedSl(-256);
+		bean.setS_ZonedSt(-256);
+		bean.setS_ZonedSls(-256);
+		bean.setS_ZonedSts(-256);
 		bean.setS_UzonedBwz(new BigDecimal("0"));
 		assertEquals(
 				"c3819993c289954000ff7ffffffea2f37fffffff000033bebfeea6787fffffffffffffff000026521f4d20497d04fe6032808def80f2f5f6f5d6f2f5f6f5f6d2f5f6f5d660f6f5f6604040404040",
@@ -158,7 +158,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	public void testArdo01() {
 		Ardo01Record bean = new Ardo01Record();
 		bean.setComName("Antonio Bustello");
-		bean.setComNumber(new BigDecimal(8956));
+		bean.setComNumber(8956);
 		bean.setComNbr((short) 2);
 		bean.setComArray(new BigDecimal[] { new BigDecimal("265.23"), new BigDecimal("-36.45") });
 		assertEquals("f0f0f8f9f5f6c195a39695899640c2a4a2a385939396404040400002000000000026523c000000000003645d",
@@ -197,7 +197,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testCustomerData() {
 		CustomerData bean = new CustomerData();
-		bean.setCustomerId(new BigDecimal(72));
+		bean.setCustomerId(72);
 		assertEquals(
 				"f0f0f0f0f7f240404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404000000000",
 				serialize(bean));
@@ -206,16 +206,16 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testOptl01None() {
 		Optl01Record bean = new Optl01Record();
-		bean.setOptlItemInd(BigDecimal.ZERO);
-		bean.setOptlStructInd(BigDecimal.ZERO);
+		bean.setOptlItemInd(0);
+		bean.setOptlStructInd(0);
 		assertEquals("f0f0f0f0f0f0", serialize(bean));
 	}
 
 	@Test
 	public void testOptl01Item() {
 		Optl01Record bean = new Optl01Record();
-		bean.setOptlItemInd(BigDecimal.valueOf(1));
-		bean.setOptlStructInd(BigDecimal.ZERO);
+		bean.setOptlItemInd(1);
+		bean.setOptlStructInd(0);
 		bean.setOptlItem(new String[] { "Galileo di Vincenzo Bonaiuti de Galilei" });
 		assertEquals("f0f0f0f0f0f1c781938993859640848940e58995838595a99640c296958189a4a38940848540", serialize(bean));
 	}
@@ -223,8 +223,8 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testOptl01Struct() {
 		Optl01Record bean = new Optl01Record();
-		bean.setOptlItemInd(BigDecimal.ZERO);
-		bean.setOptlStructInd(BigDecimal.valueOf(1));
+		bean.setOptlItemInd(0);
+		bean.setOptlStructInd(1);
 		Optl01Record.OptlStruct struct = new Optl01Record.OptlStruct();
 		struct.setOptlStructField1("F1");
 		struct.setOptlStructField2("F2");
@@ -235,9 +235,9 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testOptl01Both() {
 		Optl01Record bean = new Optl01Record();
-		bean.setOptlItemInd(BigDecimal.valueOf(1));
+		bean.setOptlItemInd(1);
 		bean.setOptlItem(new String[] { "Galileo di Vincenzo Bonaiuti de Galilei" });
-		bean.setOptlStructInd(BigDecimal.valueOf(1));
+		bean.setOptlStructInd(1);
 		Optl01Record.OptlStruct struct = new Optl01Record.OptlStruct();
 		struct.setOptlStructField1("F1");
 		struct.setOptlStructField2("F2");
@@ -320,7 +320,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 		bean.setComSelect((short) 2);
 		Rdef03Record.ComDetail1Choice choice = new Rdef03Record.ComDetail1Choice();
 		Rdef03Record.ComDetail1Choice.ComDetail3 alt3 = new Rdef03Record.ComDetail1Choice.ComDetail3();
-		alt3.setComNumber(new BigDecimal("12345"));
+		alt3.setComNumber(12345);
 		choice.setComDetail3(alt3);
 		bean.setComDetail1Choice(choice);
 		assertEquals("0002f1f2f3f4f5", serialize(bean));
@@ -353,14 +353,14 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testRdef06None() {
 		Rdef06Record bean = new Rdef06Record();
-		bean.setOptlStructInd(BigDecimal.ZERO);
+		bean.setOptlStructInd(0);
 		assertEquals("f0f0f0", serialize(bean));
 	}
 
 	@Test
 	public void testRdef06Alt1() {
 		Rdef06Record bean = new Rdef06Record();
-		bean.setOptlStructInd(BigDecimal.ZERO);
+		bean.setOptlStructInd(0);
 		Rdef06Record.OptlItemChoice choice = new Rdef06Record.OptlItemChoice();
 		choice.setOptlItem("Fluctuat nec mergitur");
 		bean.setOptlItemChoice(choice);
@@ -370,7 +370,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testRdef06Alt2Empty() {
 		Rdef06Record bean = new Rdef06Record();
-		bean.setOptlStructInd(BigDecimal.ZERO);
+		bean.setOptlStructInd(0);
 		Rdef06Record.OptlItemChoice choice = new Rdef06Record.OptlItemChoice();
 		choice.setOptlStruct(new Rdef06Record.OptlItemChoice.OptlStruct[] { } );
 		bean.setOptlItemChoice(choice);
@@ -380,7 +380,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testRdef06Alt2NonEmpty() {
 		Rdef06Record bean = new Rdef06Record();
-		bean.setOptlStructInd(BigDecimal.ONE);
+		bean.setOptlStructInd(1);
 		Rdef06Record.OptlItemChoice choice = new Rdef06Record.OptlItemChoice();
 		Rdef06Record.OptlItemChoice.OptlStruct struct = new Rdef06Record.OptlItemChoice.OptlStruct();
 		struct.setOptlStructField1("Delenda es");
@@ -393,14 +393,14 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testRdef07Empty() {
 		Rdef07Record bean = new Rdef07Record();
-		bean.setComCounter(BigDecimal.ZERO);
+		bean.setComCounter(0);
 		assertEquals("f0f0f0", serialize(bean));
 	}
 
 	@Test
 	public void testRdef07OneAlt1() {
 		Rdef07Record bean = new Rdef07Record();
-		bean.setComCounter(BigDecimal.ONE);
+		bean.setComCounter(1);
 		Rdef07Record.ComStruct struct1 = new Rdef07Record.ComStruct();
 		Rdef07Record.ComStruct.ComAlt1Choice choice1 = new Rdef07Record.ComStruct.ComAlt1Choice();
 		choice1.setComAlt1(new BigDecimal("111"));
@@ -412,7 +412,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testRdef07OneAlt1OneAlt2() {
 		Rdef07Record bean = new Rdef07Record();
-		bean.setComCounter(new BigDecimal(2));
+		bean.setComCounter(2);
 		Rdef07Record.ComStruct struct1 = new Rdef07Record.ComStruct();
 		Rdef07Record.ComStruct.ComAlt1Choice choice1 = new Rdef07Record.ComStruct.ComAlt1Choice();
 		choice1.setComAlt1(new BigDecimal("111"));
@@ -428,7 +428,7 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 	@Test
 	public void testRdef07Full() {
 		Rdef07Record bean = new Rdef07Record();
-		bean.setComCounter(new BigDecimal(5));
+		bean.setComCounter(5);
 		Rdef07Record.ComStruct struct1 = new Rdef07Record.ComStruct();
 		Rdef07Record.ComStruct.ComAlt1Choice choice1 = new Rdef07Record.ComStruct.ComAlt1Choice();
 		choice1.setComAlt1(new BigDecimal("111"));

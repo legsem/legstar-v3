@@ -14,7 +14,10 @@ import org.legstar.cobol.annotation.CobolFloat;
 import org.legstar.cobol.annotation.CobolGroup;
 import org.legstar.cobol.annotation.CobolPackedDecimal;
 import org.legstar.cobol.annotation.CobolString;
+import org.legstar.cobol.annotation.CobolZonedBigInteger;
 import org.legstar.cobol.annotation.CobolZonedDecimal;
+import org.legstar.cobol.annotation.CobolZonedInteger;
+import org.legstar.cobol.annotation.CobolZonedLong;
 import org.legstar.cobol.io.CobolInputStream;
 
 /**
@@ -256,6 +259,21 @@ public class CobolBeanDeserializer<T> {
 				odoObject = cobolZonedDecimal.odoObject();
 				cobolName = cobolZonedDecimal.cobolName();
 				value = primitiveConverter.toJava(is, cobolZonedDecimal, objectClass);
+			} else if (cobolItemType instanceof CobolZonedInteger) {
+				CobolZonedInteger cobolZonedInteger = (CobolZonedInteger) cobolItemType;
+				odoObject = cobolZonedInteger.odoObject();
+				cobolName = cobolZonedInteger.cobolName();
+				value = primitiveConverter.toJava(is, cobolZonedInteger, objectClass);
+			} else if (cobolItemType instanceof CobolZonedLong) {
+				CobolZonedLong cobolZonedLong = (CobolZonedLong) cobolItemType;
+				odoObject = cobolZonedLong.odoObject();
+				cobolName = cobolZonedLong.cobolName();
+				value = primitiveConverter.toJava(is, cobolZonedLong, objectClass);
+			} else if (cobolItemType instanceof CobolZonedBigInteger) {
+				CobolZonedBigInteger cobolZonedBigInteger = (CobolZonedBigInteger) cobolItemType;
+				odoObject = cobolZonedBigInteger.odoObject();
+				cobolName = cobolZonedBigInteger.cobolName();
+				value = primitiveConverter.toJava(is, cobolZonedBigInteger, objectClass);
 			} else if (cobolItemType instanceof CobolPackedDecimal) {
 				CobolPackedDecimal cobolPackedDecimal = (CobolPackedDecimal) cobolItemType;
 				odoObject = cobolPackedDecimal.odoObject();

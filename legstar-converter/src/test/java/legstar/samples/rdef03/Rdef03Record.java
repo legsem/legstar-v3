@@ -115,14 +115,14 @@ public class Rdef03Record {
         @CobolGroup(cobolName = "COM-DETAIL3")
         public static class ComDetail3 {
         
-            @CobolZonedDecimal(cobolName = "COM-NUMBER", totalDigits = 5)
-            private BigDecimal comNumber;
+            @CobolZonedInteger(cobolName = "COM-NUMBER", totalDigits = 5)
+            private Integer comNumber;
         
-            public BigDecimal getComNumber() {
+            public Integer getComNumber() {
                 return comNumber;
             }
         
-            public void setComNumber(BigDecimal comNumber) {
+            public void setComNumber(Integer comNumber) {
                 this.comNumber = comNumber;
             }
         

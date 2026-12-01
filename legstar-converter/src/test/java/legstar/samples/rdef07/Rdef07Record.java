@@ -8,17 +8,17 @@ import org.legstar.cobol.annotation.*;
 @CobolGroup(cobolName = "RDEF07-RECORD")
 public class Rdef07Record {
 
-    @CobolZonedDecimal(cobolName = "COM-COUNTER", totalDigits = 3, odoObject = true)
-    private BigDecimal comCounter;
+    @CobolZonedInteger(cobolName = "COM-COUNTER", totalDigits = 3, odoObject = true)
+    private Integer comCounter;
 
     @CobolArray(minOccurs=0, maxOccurs=5, dependingOn = "COM-COUNTER")
     private ComStruct[] comStruct;
 
-    public BigDecimal getComCounter() {
+    public Integer getComCounter() {
         return comCounter;
     }
 
-    public void setComCounter(BigDecimal comCounter) {
+    public void setComCounter(Integer comCounter) {
         this.comCounter = comCounter;
     }
 

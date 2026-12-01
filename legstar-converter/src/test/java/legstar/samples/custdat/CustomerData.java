@@ -8,18 +8,18 @@ import org.legstar.cobol.annotation.*;
 @CobolGroup(cobolName = "CUSTOMER-DATA")
 public class CustomerData {
 
-    @CobolZonedDecimal(cobolName = "CUSTOMER-ID", totalDigits = 6)
-    private BigDecimal customerId;
+    @CobolZonedInteger(cobolName = "CUSTOMER-ID", totalDigits = 6)
+    private Integer customerId;
 
     private PersonalData personalData;
 
     private Transactions transactions;
 
-    public BigDecimal getCustomerId() {
+    public Integer getCustomerId() {
         return customerId;
     }
 
-    public void setCustomerId(BigDecimal customerId) {
+    public void setCustomerId(Integer customerId) {
         this.customerId = customerId;
     }
 

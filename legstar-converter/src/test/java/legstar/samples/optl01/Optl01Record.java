@@ -8,11 +8,11 @@ import org.legstar.cobol.annotation.*;
 @CobolGroup(cobolName = "OPTL01-RECORD")
 public class Optl01Record {
 
-    @CobolZonedDecimal(cobolName = "OPTL-STRUCT-IND", totalDigits = 3, odoObject = true)
-    private BigDecimal optlStructInd;
+    @CobolZonedInteger(cobolName = "OPTL-STRUCT-IND", totalDigits = 3, odoObject = true)
+    private Integer optlStructInd;
 
-    @CobolZonedDecimal(cobolName = "OPTL-ITEM-IND", totalDigits = 3, odoObject = true)
-    private BigDecimal optlItemInd;
+    @CobolZonedInteger(cobolName = "OPTL-ITEM-IND", totalDigits = 3, odoObject = true)
+    private Integer optlItemInd;
 
     @CobolArray(minOccurs=0, maxOccurs=1, dependingOn = "OPTL-STRUCT-IND")
     private OptlStruct[] optlStruct;
@@ -21,19 +21,19 @@ public class Optl01Record {
     @CobolString(cobolName = "OPTL-ITEM", charNum = 32)
     private String[] optlItem;
 
-    public BigDecimal getOptlStructInd() {
+    public Integer getOptlStructInd() {
         return optlStructInd;
     }
 
-    public void setOptlStructInd(BigDecimal optlStructInd) {
+    public void setOptlStructInd(Integer optlStructInd) {
         this.optlStructInd = optlStructInd;
     }
 
-    public BigDecimal getOptlItemInd() {
+    public Integer getOptlItemInd() {
         return optlItemInd;
     }
 
-    public void setOptlItemInd(BigDecimal optlItemInd) {
+    public void setOptlItemInd(Integer optlItemInd) {
         this.optlItemInd = optlItemInd;
     }
 

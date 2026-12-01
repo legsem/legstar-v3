@@ -46,7 +46,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingZonedDecimal[cobolName=MYVAR, totalDigits=7, fractionDigits=2, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				"RenderingZonedDecimal[cobolName=MYVAR, totalDigits=7, fractionDigits=2, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
 				model.root_item().toString());
 	}
 
@@ -138,7 +138,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingZonedDecimal[cobolName=MYVAR, totalDigits=7, fractionDigits=2, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=RenderingArray[minOccurs=5, maxOccurs=5, dependingOn=null], fieldName=myvar]",
+				"RenderingZonedDecimal[cobolName=MYVAR, totalDigits=7, fractionDigits=2, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=RenderingArray[minOccurs=5, maxOccurs=5, dependingOn=null], fieldName=myvar]",
 				model.root_item().toString());
 	}
 
@@ -174,7 +174,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingGroup[cobolName=GROUP, fields=[RenderingZonedDecimal[cobolName=CHILD, totalDigits=7, fractionDigits=2, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=child]], array=null, fieldName=group]",
+				"RenderingGroup[cobolName=GROUP, fields=[RenderingZonedDecimal[cobolName=CHILD, totalDigits=7, fractionDigits=2, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=child]], array=null, fieldName=group]",
 				model.root_item().toString());
 	}
 
@@ -195,7 +195,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingGroup[cobolName=GROUP, fields=[RenderingZonedDecimal[cobolName=CHILD, totalDigits=7, fractionDigits=2, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=child]], array=RenderingArray[minOccurs=5, maxOccurs=5, dependingOn=null], fieldName=group]",
+				"RenderingGroup[cobolName=GROUP, fields=[RenderingZonedDecimal[cobolName=CHILD, totalDigits=7, fractionDigits=2, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=child]], array=RenderingArray[minOccurs=5, maxOccurs=5, dependingOn=null], fieldName=group]",
 				model.root_item().toString());
 	}
 
@@ -223,7 +223,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals("RenderingGroup[cobolName=GROUP, fields=["
-				+ "RenderingZonedInteger[cobolName=COUNTER, totalDigits=4, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=true, array=null, fieldName=counter], "
+				+ "RenderingZonedInteger[cobolName=COUNTER, totalDigits=4, signed=false, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=true, array=null, fieldName=counter], "
 				+ "RenderingString[cobolName=ARRAY, charNum=3, array=RenderingArray[minOccurs=0, maxOccurs=5, dependingOn=COUNTER], fieldName=array]"
 				+ "], array=null, fieldName=group]", model.root_item().toString());
 	}
@@ -353,7 +353,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingZonedInteger[cobolName=MYVAR, totalDigits=9, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				"RenderingZonedInteger[cobolName=MYVAR, totalDigits=9, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
 				model.root_item().toString());
 	}
 	
@@ -367,7 +367,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingZonedLong[cobolName=MYVAR, totalDigits=18, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				"RenderingZonedLong[cobolName=MYVAR, totalDigits=18, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
 				model.root_item().toString());
 	}
 	
@@ -381,7 +381,7 @@ public class RenderingModelGeneratorTest {
 		RenderingModelGenerator generator = new RenderingModelGenerator();
 		RenderingModel model = generator.generate("t", entry, "some.package");
 		assertEquals(
-				"RenderingZonedBigInteger[cobolName=MYVAR, totalDigits=31, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
+				"RenderingZonedBigInteger[cobolName=MYVAR, totalDigits=31, signed=true, signLeading=false, signSeparate=false, blankWhenZero=false, odoObject=false, array=null, fieldName=myvar]",
 				model.root_item().toString());
 	}
 }

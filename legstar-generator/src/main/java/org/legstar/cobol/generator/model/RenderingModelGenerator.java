@@ -251,22 +251,22 @@ public class RenderingModelGenerator {
 	private RenderingItem generateZonedNumber(CobolDataEntry dataEntry, String fieldName) {
 		try {
 			PictureUtils.CompNumeric n = PictureUtils.compNumeric(dataEntry.picture());
-			if ( n.fractionDigits() == 0) {
+			if (n.fractionDigits() == 0) {
 				if (n.totalDigits() <= 9) {
-					return new RenderingZonedInteger(dataEntry.cobolName(), n.totalDigits(),
+					return new RenderingZonedInteger(dataEntry.cobolName(), n.totalDigits(), n.signed(),
 							dataEntry.signLeading(), dataEntry.signSeparate(), dataEntry.blankWhenZero(),
 							isOdoObject(dataEntry), generateArray(dataEntry), fieldName);
 				} else if (n.totalDigits() <= 18) {
-					return new RenderingZonedLong(dataEntry.cobolName(), n.totalDigits(),
+					return new RenderingZonedLong(dataEntry.cobolName(), n.totalDigits(), n.signed(),
 							dataEntry.signLeading(), dataEntry.signSeparate(), dataEntry.blankWhenZero(),
 							isOdoObject(dataEntry), generateArray(dataEntry), fieldName);
 				} else {
-					return new RenderingZonedBigInteger(dataEntry.cobolName(), n.totalDigits(),
+					return new RenderingZonedBigInteger(dataEntry.cobolName(), n.totalDigits(), n.signed(),
 							dataEntry.signLeading(), dataEntry.signSeparate(), dataEntry.blankWhenZero(),
 							isOdoObject(dataEntry), generateArray(dataEntry), fieldName);
 				}
 			} else {
-				return new RenderingZonedDecimal(dataEntry.cobolName(), n.totalDigits(), n.fractionDigits(),
+				return new RenderingZonedDecimal(dataEntry.cobolName(), n.totalDigits(), n.fractionDigits(), n.signed(),
 						dataEntry.signLeading(), dataEntry.signSeparate(), dataEntry.blankWhenZero(),
 						isOdoObject(dataEntry), generateArray(dataEntry), fieldName);
 			}

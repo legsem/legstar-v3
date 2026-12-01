@@ -43,22 +43,22 @@ public class Alltypes {
     @CobolDouble(cobolName = "S-DOUBLE")
     private Double s_Double;
 
-    @CobolZonedDecimal(cobolName = "S-ZONED", totalDigits = 5, fractionDigits = 2)
+    @CobolZonedDecimal(cobolName = "S-ZONED", totalDigits = 5, fractionDigits = 2, signed = true)
     private BigDecimal s_Zoned;
 
     @CobolZonedDecimal(cobolName = "S-UZONED", totalDigits = 5, fractionDigits = 2)
     private BigDecimal s_Uzoned;
 
-    @CobolZonedInteger(cobolName = "S-ZONED-SL", totalDigits = 3, signLeading = true)
+    @CobolZonedInteger(cobolName = "S-ZONED-SL", totalDigits = 3, signed = true, signLeading = true)
     private Integer s_ZonedSl;
 
-    @CobolZonedInteger(cobolName = "S-ZONED-ST", totalDigits = 2)
+    @CobolZonedInteger(cobolName = "S-ZONED-ST", totalDigits = 2, signed = true)
     private Integer s_ZonedSt;
 
-    @CobolZonedInteger(cobolName = "S-ZONED-SLS", totalDigits = 1, signLeading = true, signSeparate = true)
+    @CobolZonedInteger(cobolName = "S-ZONED-SLS", totalDigits = 1, signed = true, signLeading = true, signSeparate = true)
     private Integer s_ZonedSls;
 
-    @CobolZonedInteger(cobolName = "S-ZONED-STS", totalDigits = 2, signSeparate = true)
+    @CobolZonedInteger(cobolName = "S-ZONED-STS", totalDigits = 2, signed = true, signSeparate = true)
     private Integer s_ZonedSts;
 
     @CobolZonedDecimal(cobolName = "S-UZONED-BWZ", totalDigits = 5, fractionDigits = 2, blankWhenZero = true)
