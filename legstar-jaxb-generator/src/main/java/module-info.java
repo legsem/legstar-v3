@@ -23,6 +23,7 @@ module org.legstar.cobol.jaxb.generator {
 	requires transitive jakarta.xml.bind;
 	requires transitive org.glassfish.jaxb.runtime;
 	requires gg.jte.runtime;
+	requires java.compiler;
 
 	exports org.legstar.cobol.jaxb.generator;
 	exports org.legstar.cobol.jaxb.generator.templates;
