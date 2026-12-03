@@ -28,10 +28,9 @@
 	</issueManagement>
 
 	<scm>
-		<connection>scm:git:https://legsem@github.com/legsem/legstar-v3.git</connection>
-		<developerConnection>
-			scm:git:https://legsem@github.com/legsem/legstar-v3.git</developerConnection>
-		<url>https://github.com/legsem/legstar-v3.git</url>
+		<connection>scm:git:git@github.com:legsem/legstar-v3.git</connection>
+		<developerConnection>scm:git:git@github.com:legsem/legstar-v3.git</developerConnection>
+		<url>https://github.com/legsem/legstar-v3</url>
 		<tag>HEAD</tag>
 	</scm>
 
