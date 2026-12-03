@@ -8,16 +8,16 @@ import org.legstar.cobol.annotation.*;
 @CobolGroup(cobolName = "RDEF06-RECORD")
 public class Rdef06Record {
 
-    @CobolZonedDecimal(cobolName = "OPTL-STRUCT-IND", totalDigits = 3, odoObject = true)
-    private BigDecimal optlStructInd;
+    @CobolZonedInteger(cobolName = "OPTL-STRUCT-IND", totalDigits = 3, odoObject = true)
+    private Integer optlStructInd;
 
     private OptlItemChoice optlItemChoice;
 
-    public BigDecimal getOptlStructInd() {
+    public Integer getOptlStructInd() {
         return optlStructInd;
     }
 
-    public void setOptlStructInd(BigDecimal optlStructInd) {
+    public void setOptlStructInd(Integer optlStructInd) {
         this.optlStructInd = optlStructInd;
     }
 

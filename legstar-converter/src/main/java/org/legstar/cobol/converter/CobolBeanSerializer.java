@@ -13,7 +13,10 @@ import org.legstar.cobol.annotation.CobolFloat;
 import org.legstar.cobol.annotation.CobolGroup;
 import org.legstar.cobol.annotation.CobolPackedDecimal;
 import org.legstar.cobol.annotation.CobolString;
+import org.legstar.cobol.annotation.CobolZonedBigInteger;
 import org.legstar.cobol.annotation.CobolZonedDecimal;
+import org.legstar.cobol.annotation.CobolZonedInteger;
+import org.legstar.cobol.annotation.CobolZonedLong;
 import org.legstar.cobol.io.CobolOutputStream;
 
 /**
@@ -209,6 +212,12 @@ public class CobolBeanSerializer {
 				buffer = primitiveConverter.toBinaryNumber((CobolBinaryNumber) cobolItemType, value);
 			} else if (cobolItemType instanceof CobolZonedDecimal) {
 				buffer = primitiveConverter.toZonedDecimal((CobolZonedDecimal) cobolItemType, value);
+			} else if (cobolItemType instanceof CobolZonedInteger) {
+				buffer = primitiveConverter.toZonedDecimal((CobolZonedInteger) cobolItemType, value);
+			} else if (cobolItemType instanceof CobolZonedLong) {
+				buffer = primitiveConverter.toZonedDecimal((CobolZonedLong) cobolItemType, value);
+			} else if (cobolItemType instanceof CobolZonedBigInteger) {
+				buffer = primitiveConverter.toZonedDecimal((CobolZonedBigInteger) cobolItemType, value);
 			} else if (cobolItemType instanceof CobolPackedDecimal) {
 				buffer = primitiveConverter.toPackedDecimal((CobolPackedDecimal) cobolItemType, value);
 			} else if (cobolItemType instanceof CobolFloat) {

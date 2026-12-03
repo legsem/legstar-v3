@@ -4,7 +4,6 @@ import java.io.StringWriter;
 
 import org.junit.jupiter.api.Test;
 import org.legstar.cobol.base.test.CobolTestBase;
-import org.legstar.cobol.copybook.parser.CopybookParserConfig;
 
 public class CobolBeanGeneratorTest extends CobolTestBase {
 
@@ -101,6 +100,11 @@ public class CobolBeanGeneratorTest extends CobolTestBase {
 	@Test
 	public void testFreeform() {
 		check(generate("FREEFORM", getFreeformConfig()));
+	}
+
+	@Test
+	public void testZoned() {
+		check(generate("ZONED"));
 	}
 
 	private String generate(String source) {

@@ -46,14 +46,14 @@ public class RecA {
         @CobolString(cobolName = "FLD-04", charNum = 3)
         private String fld04;
     
-        @CobolZonedDecimal(cobolName = "FLD-05", totalDigits = 6)
-        private BigDecimal fld05;
+        @CobolZonedInteger(cobolName = "FLD-05", totalDigits = 6)
+        private Integer fld05;
     
         @CobolString(cobolName = "FLD-06", charNum = 1)
         private String fld06;
     
-        @CobolZonedDecimal(cobolName = "FLD-07", totalDigits = 5)
-        private BigDecimal fld07;
+        @CobolZonedInteger(cobolName = "FLD-07", totalDigits = 5)
+        private Integer fld07;
     
         @CobolString(cobolName = "FLD-08", charNum = 2)
         private String fld08;
@@ -93,11 +93,11 @@ public class RecA {
             this.fld04 = fld04;
         }
     
-        public BigDecimal getFld05() {
+        public Integer getFld05() {
             return fld05;
         }
     
-        public void setFld05(BigDecimal fld05) {
+        public void setFld05(Integer fld05) {
             this.fld05 = fld05;
         }
     
@@ -109,11 +109,11 @@ public class RecA {
             this.fld06 = fld06;
         }
     
-        public BigDecimal getFld07() {
+        public Integer getFld07() {
             return fld07;
         }
     
-        public void setFld07(BigDecimal fld07) {
+        public void setFld07(Integer fld07) {
             this.fld07 = fld07;
         }
     

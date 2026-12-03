@@ -8,8 +8,8 @@ import org.legstar.cobol.annotation.*;
 @CobolGroup(cobolName = "STRU03-RECORD")
 public class Stru03Record {
 
-    @CobolZonedDecimal(cobolName = "COM-NUMBER", totalDigits = 6)
-    private BigDecimal comNumber;
+    @CobolZonedInteger(cobolName = "COM-NUMBER", totalDigits = 6)
+    private Integer comNumber;
 
     @CobolString(cobolName = "COM-NAME", charNum = 20)
     private String comName;
@@ -20,11 +20,11 @@ public class Stru03Record {
     @CobolArray(minOccurs=5, maxOccurs=5)
     private ComArray[] comArray;
 
-    public BigDecimal getComNumber() {
+    public Integer getComNumber() {
         return comNumber;
     }
 
-    public void setComNumber(BigDecimal comNumber) {
+    public void setComNumber(Integer comNumber) {
         this.comNumber = comNumber;
     }
 

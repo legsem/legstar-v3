@@ -3,7 +3,7 @@
 
 	<groupId>com.legsem.legstar</groupId>
 	<artifactId>legstar-parent</artifactId>
-	<version>3.1.1-SNAPSHOT</version>
+	<version>3.2.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>legstar</name>
@@ -13,12 +13,12 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.release>17</maven.compiler.release>
+		<maven.compiler.release>21</maven.compiler.release>
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>yyyy-MM-dd HH:mm</maven.build.timestamp.format>
-		<jaxb.version>4.0.6</jaxb.version>
-		<jackson.version>2.21.1</jackson.version>
-		<jte.version>3.2.1</jte.version>
+		<jaxb.version>4.0.9</jaxb.version>
+		<jackson.version>2.23.0</jackson.version>
+		<jte.version>3.2.5</jte.version>
 	</properties>
 
 
