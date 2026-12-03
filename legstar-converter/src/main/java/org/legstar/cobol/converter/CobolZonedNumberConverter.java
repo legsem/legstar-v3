@@ -268,7 +268,7 @@ public class CobolZonedNumberConverter {
 	/**
 	 * Convert a java BigInteger to a COBOL zoned decimal (PIC 9 without editing)
 	 * 
-	 * @param llong         the java long value
+	 * @param biginteger    the java big integer value
 	 * @param signed        is the zoned decimal signed
 	 * @param totalDigits   total number of digits (including fraction digits)
 	 * @param signLeading   true if sign is leading (otherwise sign is trailing)
@@ -277,8 +277,8 @@ public class CobolZonedNumberConverter {
 	 * @param blankWhenZero true if all zeroes should be replaced with spaces
 	 * @return a COBOL zoned decimal
 	 */
-	public byte[] toCobol(BigInteger biginteger, boolean signed, int totalDigits, boolean signLeading, boolean signSeparate,
-			boolean blankWhenZero) {
+	public byte[] toCobol(BigInteger biginteger, boolean signed, int totalDigits, boolean signLeading,
+			boolean signSeparate, boolean blankWhenZero) {
 		boolean negative = biginteger.signum() == -1;
 		String absString = biginteger.abs().toString();
 		return toUnscaledCobol(absString, negative, signed, totalDigits, signLeading, signSeparate, blankWhenZero);
