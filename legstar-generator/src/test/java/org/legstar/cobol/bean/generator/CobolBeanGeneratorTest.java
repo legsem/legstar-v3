@@ -102,6 +102,11 @@ public class CobolBeanGeneratorTest extends CobolTestBase {
 		check(generate("FREEFORM", getFreeformConfig()));
 	}
 
+	@Test
+	public void testZoned() {
+		check(generate("ZONED"));
+	}
+
 	private String generate(String source) {
 		return generate(source, getDefaultConfig());
 	}

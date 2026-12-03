@@ -5,10 +5,10 @@
 
 !{var fieldName = field.fieldName();}
 
-    public BigInteger@if(field.isArray())[]@endif ${field.getterName()}() {
+    public java.math.BigInteger@if(field.isArray())[]@endif ${field.getterName()}() {
         return ${fieldName};
     }
 
-    public void ${field.setterName()}(BigInteger@if(field.isArray())[]@endif ${fieldName}) {
+    public void ${field.setterName()}(java.math.BigInteger@if(field.isArray())[]@endif ${fieldName}) {
         this.${fieldName} = ${fieldName};
     }

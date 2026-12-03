@@ -1,0 +1,15 @@
+       01 ZONED.
+          05 S-ZONED-DEC       PIC S9(7)V99.
+          05 S-UZONED-DEC      PIC 9(7)V99.
+          05 S-ZONED-INT-1     PIC S9(1).
+          05 U-ZONED-INT-1     PIC 9(1).
+          05 S-ZONED-INT-2     PIC S9(9).
+          05 U-ZONED-INT-2     PIC 9(9).
+          05 S-ZONED-LONG-1    PIC S9(10).
+          05 U-ZONED-LONG-1    PIC 9(10).
+          05 S-ZONED-LONG_2    PIC S9(18).
+          05 U-ZONED-LONG-2    PIC 9(18).
+          05 S-ZONED-BIGINT-1  PIC S9(19).
+          05 U-ZONED-BIGINT-1  PIC 9(19).
+          05 S-ZONED-BIGINT-2  PIC S9(31).
+          05 U-ZONED-BIGINT-2  PIC 9(31).

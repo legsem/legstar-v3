@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.HexFormat;
 
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,7 @@ import legstar.samples.rdef06.Rdef06Record;
 import legstar.samples.rdef07.Rdef07Record;
 import legstar.samples.stru01.Stru01Record;
 import legstar.samples.stru03.Stru03Record;
+import legstar.samples.zoned.Zoned;
 
 public class CobolBeanSerializerTest extends CobolConverterTestBase {
 
@@ -451,6 +453,26 @@ public class CobolBeanSerializerTest extends CobolConverterTestBase {
 		struct5.setComAlt1Choice(choice5);
 		bean.setComStruct(new Rdef07Record.ComStruct[] { struct1, struct2, struct3, struct4, struct5 });
 		assertEquals("f0f0f5111fc1c1333fc2c2555f", serialize(bean));
+	}
+
+	@Test
+	public void testZoned() {
+		Zoned bean = new Zoned();
+		bean.setS_ZonedDec(new BigDecimal(-25.89));
+		bean.setS_UzonedDec(new BigDecimal(78525.13));
+		bean.setS_ZonedInt1(-9);
+		bean.setU_ZonedInt1(9);
+		bean.setS_ZonedInt2(-999999999);
+		bean.setU_ZonedInt2(999999999);
+		bean.setS_ZonedLong1(-9999999999l);
+		bean.setU_ZonedLong1(9999999999l);
+		bean.setS_ZonedLong_2(-999999999999999999l);
+		bean.setU_ZonedLong2(999999999999999999l);
+		bean.setS_ZonedBigint1(new BigInteger("-9999999999999999999"));
+		bean.setU_ZonedBigint1(new BigInteger("9999999999999999999"));
+		bean.setS_ZonedBigint2(new BigInteger("-9999999999999999999999999999999"));
+		bean.setU_ZonedBigint2(new BigInteger("9999999999999999999999999999999"));
+		assertEquals("f0f0f0f0f0f2f5f8d9f0f0f7f8f5f2f5f1f3d9f9f9f9f9f9f9f9f9f9d9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9d9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9d9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9d9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9d9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9", serialize(bean));
 	}
 
 	@Test
